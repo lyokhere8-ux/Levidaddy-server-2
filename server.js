@@ -1,4 +1,4 @@
-require('dotenv').config();
+try { require('dotenv').config(); } catch {}
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -35,7 +35,7 @@ const readJson = (file, fallback) => {
 const writeJson = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 2));
 
 const usersDb = readJson(USERS_FILE, {});
-const tokens = new Map(); // token -> username
+const tokens = new Map();
 
 function hashPass(pass, salt) {
   return crypto.scryptSync(String(pass), salt, 64).toString('hex');
@@ -128,17 +128,17 @@ app.post('/api/clean-numbers', authMiddleware, (req, res) => {
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
-const userStates = new Map(); // username -> state
+const userStates = new Map();
 
 function getUserState(username) {
   if (userStates.has(username)) return userStates.get(username);
   const state = {
     username,
     sockets: new Map(),
-    groupsByPhone: new Map(), // phone -> Array<{ jid, subject, ownerPhone }>
-    profiles: new Map(), // phone -> { lines: [], msgCounter: 0, countEnabled: true, countStyle: '(count)' }
-    gcLoops: new Map(), // `${phone}:${jid}` -> timer
-    dmLoops: new Map(), // phone -> timer
+    groupsByPhone: new Map(),
+    profiles: new Map(),
+    gcLoops: new Map(),
+    dmLoops: new Map(),
     ioSockets: new Set()
   };
   userStates.set(username, state);
