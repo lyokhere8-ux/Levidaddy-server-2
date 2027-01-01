@@ -3,445 +3,520 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEVI DADDY EMPIRE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <script src="/socket.io/socket.io.js"></script>
+  <title>WELCOME TO LEVI EMPIRE • WP EDITION V10</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #171a21;
-      --surface-2: #1f242e;
-      --line: #2d3442;
-      --accent: #3b82f6;
-      --accent-soft: #93c5fd;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --err: #f87171;
+      --bg-1: #020804;
+      --bg-2: #06140b;
+      --panel: rgba(8, 22, 13, 0.88);
+      --panel-solid: #040d07;
+      --ink: #e2ffe9;
+      --muted: #6ee7a0;
+      --accent: #00e676;
+      --accent-2: #00b248;
+      --glow: rgba(0, 230, 118, 0.22);
+      --border: rgba(0, 230, 118, 0.28);
+      --warn: #facc15;
+      --danger: #ff5252;
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 230, 118, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(0, 178, 72, 0.14) 0%, transparent 38%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
       min-height: 100vh;
+      padding: 20px;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #000000, #041d0f, #003318);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      z-index: 999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .loader.hide { opacity: 0; visibility: hidden; }
+    .ring {
+      width: 64px;
+      height: 64px;
+      border: 5px solid rgba(0, 230, 118, 0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px var(--glow);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 20px var(--glow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(0, 230, 118, 0.35);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      background: rgba(0, 230, 118, 0.1);
+      color: #86efac;
+      border: 1px solid rgba(0, 230, 118, 0.38);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.02rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      background: var(--panel-solid);
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(110, 231, 160, 0.4); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.2);
+    }
+    textarea { min-height: 92px; resize: vertical; font-family: inherit; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #021208;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.28);
+    }
+    .btn-soft {
+      background: rgba(0, 230, 118, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(0, 230, 118, 0.38);
+    }
+    .btn-warn {
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+    .btn-danger {
+      background: rgba(255, 82, 82, 0.15);
+      color: #ff8a80;
+      border: 1px solid rgba(255, 82, 82, 0.42);
+    }
+
+    .console-box {
+      background: #020804;
+      color: #4ade80;
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 16px var(--glow);
+    }
+    .console-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .console-top span { font-weight: 700; color: var(--accent); }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     .toast {
-      position: fixed; top: 16px; left: 50%; transform: translate(-50%, -150%); z-index: 200;
-      padding: 9px 16px; border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--accent); font-size: 0.74rem; font-weight: 800;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: 0.25s ease;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #021208;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 230, 118, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
     }
-    .toast.show { transform: translate(-50%, 0); opacity: 1; }
-    .toast.ok { color: var(--accent-soft); }
-    .toast.warn { border-color: rgba(248, 113, 113, 0.55); color: var(--err); }
-
-    .gate { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
-    .gate-card {
-      width: 100%; max-width: 440px; background: var(--surface);
-      border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 16px; padding: 26px;
-    }
-    .brand { font-family: 'Cinzel', serif; font-weight: 900; letter-spacing: 0.16em; color: var(--text); }
-
-    .field { margin-bottom: 12px; min-width: 0; }
-    .field label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-      color: var(--text); padding: 10px 12px; font-size: 0.9rem; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 120px; resize: vertical; }
-
-    .shell { width: 100%; max-width: 1600px; margin: 0 auto; padding: 18px 24px; }
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .chip { padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line); }
-
-    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0; }
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 6px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    }
-    .tab {
-      background: transparent; color: var(--muted); border: none; border-radius: 10px;
-      padding: 8px 16px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; cursor: pointer; white-space: nowrap;
-    }
-    .tab.active { background: var(--accent); color: #ffffff; }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn { border: none; border-radius: 10px; padding: 10px 15px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
-    .btn-accent { background: var(--accent); color: #ffffff; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
-    .btn-kill { background: rgba(248, 113, 113, 0.14); color: var(--err); border: 1px solid rgba(248, 113, 113, 0.35); }
-
-    .panel {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      padding: 18px; margin-bottom: 14px; min-width: 0;
-    }
-    .panel-title { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 900; letter-spacing: 0.14em; color: var(--text); margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; min-width: 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; min-width: 0; }
-    .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; min-width: 0; }
-    .pane { display: none; min-width: 0; }
-    .pane.active { display: block; }
-
-    .drop {
-      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px;
-      border: 1.5px dashed var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; text-align: center;
-    }
-    .drop input { display: none; }
-    .switch { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; cursor: pointer; }
-    .switch input { display: none; }
-    .track { width: 42px; height: 22px; border-radius: 999px; background: var(--surface-2); position: relative; flex-shrink: 0; }
-    .track::after { content: ''; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); position: absolute; top: 3px; left: 3px; transition: 0.2s; }
-    .switch input:checked + .track { background: var(--accent); }
-    .switch input:checked + .track::after { transform: translateX(20px); background: #ffffff; }
-
-    .preview { margin-top: 12px; padding: 14px; border-radius: 10px; background: var(--bg); border-left: 3px solid var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; white-space: pre-line; overflow-wrap: anywhere; }
-    .pair-box { margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--accent); text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--accent-soft); display: none; }
-    .pair-box.show { display: block; }
-
-    .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-    .acct { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; min-width: 0; }
-    .acct.sel { border-color: var(--accent); }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
-
-  <div id="gate" class="gate">
-    <div class="gate-card">
-      <div class="brand" style="margin-bottom: 16px;">LEVI DADDY EMPIRE</div>
-      <div class="field">
-        <label for="authUser">Username</label>
-        <input id="authUser" type="text" autocomplete="username" />
-      </div>
-      <div class="field">
-        <label for="authPass">Password</label>
-        <input id="authPass" type="password" autocomplete="current-password" />
-      </div>
-      <div class="actions">
-        <button id="loginBtn" class="btn btn-accent" type="button">Login</button>
-        <button id="registerBtn" class="btn btn-ghost" type="button">Register</button>
-      </div>
-    </div>
+  <div class="loader" id="loader">
+    <div class="ring"></div>
+    <div style="font-weight:700;font-size:1.1rem;letter-spacing:0.6px;">WELCOME TO LEVI EMPIRE</div>
+    <div style="opacity:0.8;font-size:0.9rem;margin-top:4px;color:#86efac;">Loading WP EDITION V10 Control Panel...</div>
   </div>
 
-  <div id="shell" class="shell" style="display: none;">
-    <div class="topbar">
-      <div class="brand">LEVI DADDY EMPIRE</div>
-      <div class="chips">
-        <span id="userChip" class="chip">user</span>
-        <span id="linesChip" class="chip">0 lines</span>
-        <span id="countChip" class="chip">0 count</span>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>WELCOME TO LEVI EMPIRE • WP EDITION V10</h1>
+        <p>Baileys Multi-Bot Command Studio &amp; JSON Pool Exporter</p>
       </div>
-    </div>
-
-    <div class="nav">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-pane="control" type="button">Control</button>
-        <button class="tab" data-pane="accounts" type="button">Levi Daddy Loader Host</button>
-        <button class="tab" data-pane="logs" type="button">Logs</button>
+      <div class="badges">
+        <span class="badge" id="prefixBadge">Prefix: *</span>
+        <span class="badge">Min Delay: 5000ms</span>
+        <span class="badge">Engine: WP-EDITION v10.0</span>
       </div>
-      <div class="actions">
-        <button id="logoutBtn" class="btn btn-kill" type="button">Logout</button>
-      </div>
-    </div>
+    </header>
 
-    <div id="pane-control" class="pane active">
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-title">Lines</div>
-          <label class="drop" style="margin-bottom: 10px;">
-            <span>Drop .txt file or click to select</span>
-            <input id="linesFile" type="file" accept=".txt" />
-          </label>
-          <div class="field">
-            <textarea id="linesText" placeholder="One line per message"></textarea>
-          </div>
-          <button id="uploadLinesBtn" class="btn btn-accent" type="button">Save Lines</button>
-        </div>
-
-        <div class="panel">
-          <div class="panel-title">Loop Control (GC / DM)</div>
-          <div class="grid-3">
-            <div class="field">
-              <label for="feedMode">Target Mode</label>
-              <select id="feedMode">
-                <option value="gc">Group (GC)</option>
-                <option value="dm">Direct Feed (DM)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="gcGroup">Group</label>
-              <select id="gcGroup"></select>
-            </div>
-            <div class="field">
-              <label for="gcDelay">Delay (seconds)</label>
-              <input id="gcDelay" type="number" min="1" value="5" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="directFeed">Direct Feed — DM Number / JID</label>
-            <input id="directFeed" type="text" placeholder="919876543210 or 919876543210@s.whatsapp.net" />
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="gcTopName">Top Name</label>
-              <input id="gcTopName" type="text" />
-            </div>
-            <div class="field">
-              <label for="gcBottomName">Bottom Name</label>
-              <input id="gcBottomName" type="text" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="gcTags">Tag Numbers (GC only)</label>
-            <input id="gcTags" type="text" placeholder="Comma or space separated" />
-          </div>
-          <label class="switch">
-            <span>Enable Counter</span>
-            <input id="countEnabled" type="checkbox" checked />
-            <span class="track"></span>
-          </label>
-          <div class="row" style="margin-bottom: 12px;">
-            <input id="countStyle" type="text" value="(count)" />
-            <button id="resetCountBtn" class="btn btn-ghost" type="button">Reset Count</button>
-          </div>
-          <div class="actions">
-            <button id="startGcBtn" class="btn btn-accent" type="button">Start Loop</button>
-            <button id="stopGcBtn" class="btn btn-kill" type="button">Stop Loop</button>
-          </div>
-          <div id="gcPreview" class="preview"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="pane-accounts" class="pane">
-      <div class="panel">
-        <div class="panel-title">Levi Daddy Loader Host — Pair Account</div>
+    <div class="grid">
+      <!-- Target & Timing -->
+      <section class="card">
+        <h2>Target GC &amp; Delay</h2>
         <div class="row">
-          <input id="pairPhone" type="text" placeholder="Phone number with country code" />
-          <button id="pairBtn" class="btn btn-accent" type="button">Pair</button>
+          <div>
+            <label for="prefixInput">Prefix</label>
+            <input id="prefixInput" value="*" maxlength="3" />
+          </div>
+          <div>
+            <label for="delayInput">Delay (ms &ge; 5000)</label>
+            <input id="delayInput" type="number" min="5000" step="500" value="9000" />
+          </div>
         </div>
-        <div id="pairBox" class="pair-box"></div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">Loader Roster</div>
-        <div class="actions" style="margin-bottom: 12px;">
-          <button id="refreshGroupsBtn" class="btn btn-ghost" type="button">Refresh Groups</button>
-          <button id="cleanStaleBtn" class="btn btn-ghost" type="button">Clean Stale</button>
-          <button id="unlinkBtn" class="btn btn-kill" type="button">Unlink Selected</button>
+        <label for="gcLinkInput">WhatsApp Group Invite Link or JID</label>
+        <input id="gcLinkInput" placeholder="https://chat.whatsapp.com/XXXX or 12345@g.us" />
+        <label for="targetInput">Targets (@user / JID / phone)</label>
+        <input id="targetInput" placeholder="919876543210@s.whatsapp.net" />
+        <div class="btns">
+          <button class="btn-primary" onclick="emitCmd('startgc', `${delayVal()} ${val('gcLinkInput')}`.trim())">Bind GC</button>
+          <button class="btn-soft" onclick="emitCmd('delay', delayVal())">Sync Delay</button>
+          <button class="btn-soft" onclick="emitCmd('hadd', val('targetInput'))">Lock Target</button>
+          <button class="btn-danger" onclick="emitCmd('stopgc')">Stop GC</button>
         </div>
-        <div id="roster" class="roster"></div>
-      </div>
+      </section>
+
+      <!-- Loops & Modes -->
+      <section class="card">
+        <h2>Loops &amp; Modes</h2>
+        <div class="row">
+          <div>
+            <label for="loopType">Loop Module</label>
+            <select id="loopType">
+              <option value="nika">nika (9s)</option>
+              <option value="tgs">tgs (12s counter)</option>
+              <option value="haki">haki (12s counter)</option>
+              <option value="cs">cs (9s)</option>
+              <option value="nte">nte (9s tag)</option>
+              <option value="xs">xs (12s media)</option>
+              <option value="xd">xd (9s)</option>
+              <option value="kid">kid (9s)</option>
+              <option value="park">park (15s)</option>
+              <option value="swipe">swipe (12s + reply)</option>
+              <option value="godnc">godnc (mode 1-5)</option>
+              <option value="ultradesc">ultradesc (label)</option>
+              <option value="uniquespm">uniquespm (mode 1-3)</option>
+            </select>
+          </div>
+          <div>
+            <label for="modeInput">Mode (1-5) / Custom Name</label>
+            <input id="modeInput" value="1 TARGET" />
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn-primary" onclick="runSelectedLoop(true)">Start Loop</button>
+          <button class="btn-warn" onclick="runSelectedLoop(false)">Stop Loop</button>
+          <button class="btn-soft" onclick="emitCmd('active')">Active</button>
+          <button class="btn-danger" onclick="emitCmd('freeze')">Freeze All</button>
+        </div>
+      </section>
+
+      <!-- Shadow Bots & Guard -->
+      <section class="card">
+        <h2>Shadow Bots &amp; Guard</h2>
+        <div class="row">
+          <div>
+            <label for="shadowPhone">Phone / Bot ID</label>
+            <input id="shadowPhone" placeholder="919876543210 or BOT1" />
+          </div>
+          <div>
+            <label for="nbNameInput">Profile Name Sync</label>
+            <input id="nbNameInput" placeholder="LEVI DADDY" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="antilinkMode">Anti-Link</label>
+            <select id="antilinkMode">
+              <option value="off">off</option>
+              <option value="delete">delete</option>
+              <option value="warn">warn</option>
+              <option value="kick">kick</option>
+            </select>
+          </div>
+          <div>
+            <label for="guardToggle">Anti-Spam / Welcome</label>
+            <select id="guardToggle">
+              <option value="antispam on">antispam on</option>
+              <option value="welcome on">welcome on</option>
+              <option value="goodbye on">goodbye on</option>
+              <option value="gcinfo">gcinfo</option>
+            </select>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="btn-primary" onclick="emitCmd('arise', val('shadowPhone'))">Pair Bot</button>
+          <button class="btn-soft" onclick="emitCmd('shadows')">Shadows</button>
+          <button class="btn-soft" onclick="emitCmd('nbname', val('nbNameInput'))">nbname</button>
+          <button class="btn-soft" onclick="emitCmd('antilink', val('antilinkMode'))">Set Guard</button>
+          <button class="btn-warn" onclick="emitCmd(val('guardToggle'))">Run Guard</button>
+        </div>
+      </section>
     </div>
 
-    <div id="pane-logs" class="pane">
-      <div class="panel">
-        <div class="panel-title">Live Logs</div>
-        <div id="logsBox" class="preview" style="max-height: 620px; overflow-y: auto;"></div>
+    <!-- JSON Pool Builder -->
+    <section class="card" style="margin-bottom:18px;">
+      <h2>
+        <span>JSON Pool Builder (for index.js files)</span>
+        <select id="poolFile" style="width:auto;min-width:190px;">
+          <option value="nikatext.json">nikatext.json</option>
+          <option value="tgstext.json">tgstext.json</option>
+          <option value="hakitext.json">hakitext.json</option>
+          <option value="cstext.json">cstext.json</option>
+          <option value="ntetext.json">ntetext.json</option>
+          <option value="godnc.json">godnc.json</option>
+          <option value="ultradesc.json">ultradesc.json</option>
+          <option value="uniquespm.json">uniquespm.json</option>
+        </select>
+      </h2>
+      <textarea id="poolLines" placeholder="One line per entry...">⚡ 𝐋𝐄𝐕𝐈 𝐃𝐀𝐃𝐃𝐘 𝐄𝐌𝐏𝐈𝐑𝐄 • 𝐍𝐢𝐤𝐚 𝐏𝐮𝐥𝐬𝐞 𝐀𝐜𝐭𝐢𝐯𝐞
+💎 𝐒𝐡𝐚𝐫𝐩 𝐅𝐨𝐜𝐮𝐬 &amp; 𝐂𝐥𝐞𝐚𝐧 𝐄𝐱𝐞𝐜𝐮𝐭𝐢𝐨𝐧</textarea>
+      <div class="btns">
+        <button class="btn-primary" onclick="downloadPoolJson()">Download JSON</button>
+        <button class="btn-soft" onclick="copyPoolJson()">Copy JSON</button>
       </div>
-    </div>
+    </section>
+
+    <!-- Command Dispatch Output -->
+    <section class="console-box">
+      <div class="console-top">
+        <span>Command Dispatch Queue</span>
+        <div class="btns" style="margin:0;">
+          <button class="btn-soft" onclick="copyCommand()">Copy Last</button>
+          <button class="btn-danger" onclick="clearLog()">Clear</button>
+        </div>
+      </div>
+      <pre id="cmdLog">Ready. Configure target/delay above to generate WhatsApp commands.</pre>
+    </section>
   </div>
+
+  <div class="toast" id="toast">Copied</div>
 
   <script>
-    let token = localStorage.getItem('levi_token') || '';
-    let selectedPhone = '';
-    let socket = null;
+    let lastCmd = '';
+    const $ = id => document.getElementById(id);
+    const val = id => $(id).value.trim();
+    const prefix = () => val('prefixInput') || '*';
+    const delayVal = () => Math.max(5000, parseInt(val('delayInput'), 10) || 9000);
 
-    const $ = (id) => document.getElementById(id);
-
-    function showToast(msg, type = 'ok') {
-      const el = $('toast');
-      el.textContent = msg;
-      el.className = `toast show ${type}`;
-      clearTimeout(el._t);
-      el._t = setTimeout(() => { el.className = 'toast'; }, 2400);
-    }
-
-    function appendLog(type, msg) {
-      const box = $('logsBox');
-      if (!box) return;
-      const line = document.createElement('div');
-      line.textContent = `[${String(type || 'info').toUpperCase()}] ${msg}`;
-      box.appendChild(line);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function updatePreview() {
-      const isDm = $('feedMode').value === 'dm';
-      const parts = [];
-      if ($('gcTopName').value.trim()) parts.push($('gcTopName').value.trim());
-      if (!isDm && $('gcTags').value.trim()) parts.push($('gcTags').value.trim());
-      if ($('gcBottomName').value.trim()) parts.push($('gcBottomName').value.trim());
-      parts.push('Sample message line');
-      let text = parts.join('\n');
-      if ($('countEnabled').checked) {
-        const tpl = $('countStyle').value.trim() || '(count)';
-        text += '\n\n' + (/count/i.test(tpl) ? tpl.replace(/count/gi, '1') : `${tpl} 1`);
-      }
-      $('gcPreview').textContent = text;
-    }
-
-    function connectSocket() {
-      if (socket) socket.disconnect();
-      socket = io({ auth: { token } });
-
-      socket.on('pairing_code', ({ phone, code }) => {
-        const box = $('pairBox');
-        box.textContent = `+${phone} -> ${code}`;
-        box.classList.add('show');
-      });
-
-      socket.on('groups_update', (groups) => {
-        const sel = $('gcGroup');
-        sel.innerHTML = '';
-        for (const g of (groups || [])) {
-          const opt = document.createElement('option');
-          opt.value = g.jid;
-          opt.dataset.phone = g.ownerPhone;
-          opt.textContent = `${g.subject} (+${g.ownerPhone})`;
-          sel.appendChild(opt);
-        }
-      });
-
-      socket.on('status_update', (data) => {
-        $('linesChip').textContent = `${data.lineCount || 0} lines`;
-        $('countChip').textContent = `${data.msgCounter || 0} count`;
-
-        const roster = $('roster');
-        roster.innerHTML = '';
-        for (const acc of (data.accounts || [])) {
-          if (!selectedPhone && acc.status === 'online') selectedPhone = acc.phone;
-          const card = document.createElement('div');
-          card.className = `acct ${acc.phone === selectedPhone ? 'sel' : ''}`;
-          card.innerHTML = `<strong>+${acc.phone}</strong><div>${acc.status} · ${acc.groupCount} gc</div>`;
-          card.onclick = () => {
-            selectedPhone = acc.phone;
-            roster.querySelectorAll('.acct').forEach((el) => el.classList.remove('sel'));
-            card.classList.add('sel');
-          };
-          roster.appendChild(card);
-        }
-      });
-
-      socket.on('log', ({ type, msg }) => appendLog(type, msg));
-    }
-
-    async function authRequest(endpoint) {
-      const user = $('authUser').value.trim();
-      const pass = $('authPass').value;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user, pass })
-      });
-      const data = await res.json();
-      if (!data.ok) return showToast(data.error || 'Auth failed', 'warn');
-      token = data.token;
-      localStorage.setItem('levi_token', token);
-      $('gate').style.display = 'none';
-      $('shell').style.display = 'block';
-      $('userChip').textContent = data.user.username;
-      connectSocket();
-    }
-
-    $('loginBtn').onclick = () => authRequest('/api/login');
-    $('registerBtn').onclick = () => authRequest('/api/register');
-
-    $('logoutBtn').onclick = async () => {
-      await fetch('/api/logout', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
-      localStorage.removeItem('levi_token');
-      token = '';
-      if (socket) socket.disconnect();
-      $('shell').style.display = 'none';
-      $('gate').style.display = 'grid';
-    };
-
-    document.querySelectorAll('#tabs .tab').forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll('#tabs .tab').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.pane').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        $(`pane-${btn.dataset.pane}`).classList.add('active');
-      };
+    window.addEventListener('load', () => {
+      setTimeout(() => $('loader').classList.add('hide'), 550);
     });
 
-    $('pairBtn').onclick = () => socket?.emit('pair_bot', { phone: $('pairPhone').value });
-    $('refreshGroupsBtn').onclick = () => socket?.emit('refresh_groups', { senderPhone: selectedPhone });
-    $('cleanStaleBtn').onclick = () => socket?.emit('clean_stale_accounts');
-    $('unlinkBtn').onclick = () => {
-      if (!selectedPhone) return showToast('Select an account', 'warn');
-      socket?.emit('logout_bot', { phone: selectedPhone });
-    };
+    $('prefixInput').addEventListener('input', () => {
+      $('prefixBadge').textContent = `Prefix: ${prefix()}`;
+    });
 
-    $('linesFile').onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      $('linesText').value = await file.text();
-    };
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
 
-    $('uploadLinesBtn').onclick = () => {
-      const lines = $('linesText').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-      socket?.emit('upload_lines', { senderPhone: selectedPhone, lines });
-      showToast(`Saved ${lines.length} lines`);
-    };
+    function appendLog(line) {
+      const log = $('cmdLog');
+      log.textContent = log.textContent.startsWith('Ready.') ? line : `${line}\n${log.textContent}`;
+    }
 
-    const syncCountCfg = (reset = false) => {
-      socket?.emit('update_count_config', {
-        senderPhone: selectedPhone,
-        enabled: $('countEnabled').checked,
-        style: $('countStyle').value,
-        reset
-      });
-      updatePreview();
-    };
+    function clearLog() {
+      $('cmdLog').textContent = 'Cleared.';
+    }
 
-    $('feedMode').onchange = updatePreview;
-    $('countEnabled').onchange = () => syncCountCfg(false);
-    $('countStyle').oninput = () => syncCountCfg(false);
-    $('resetCountBtn').onclick = () => syncCountCfg(true);
-    ['gcTopName', 'gcBottomName', 'gcTags'].forEach((id) => $(id).addEventListener('input', updatePreview));
+    async function emitCmd(cmd, args = '') {
+      const full = `${prefix()}${cmd}${args ? ' ' + args : ''}`.trim();
+      lastCmd = full;
+      appendLog(`[${new Date().toLocaleTimeString()}] ${full}`);
 
-    $('startGcBtn').onclick = () => {
-      const opt = $('gcGroup').selectedOptions?.[0];
-      const senderPhone = opt?.dataset?.phone || selectedPhone;
-      const lines = $('linesText').value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-      socket?.emit('start_gc_loop', {
-        senderPhone,
-        feedMode: $('feedMode').value,
-        groupJid: $('gcGroup').value,
-        directFeed: $('directFeed').value.trim(),
-        delayMs: Number($('gcDelay').value || 5),
-        topNameEnabled: Boolean($('gcTopName').value.trim()),
-        topName: $('gcTopName').value.trim(),
-        bottomNameEnabled: Boolean($('gcBottomName').value.trim()),
-        bottomName: $('gcBottomName').value.trim(),
-        tagNumbers: $('gcTags').value,
-        lines
-      });
-    };
+      try {
+        const res = await fetch('/api/command', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ command: full })
+        });
+        if (res.ok) {
+          showToast('Sent to server bridge');
+          return;
+        }
+      } catch (_) {}
 
-    $('stopGcBtn').onclick = () => {
-      const opt = $('gcGroup').selectedOptions?.[0];
-      const senderPhone = opt?.dataset?.phone || selectedPhone;
-      socket?.emit('stop_gc_loop', {
-        senderPhone,
-        groupJid: $('gcGroup').value,
-        directFeed: $('directFeed').value.trim()
-      });
-    };
+      navigator.clipboard?.writeText(full).catch(() => {});
+      showToast(`Copied: ${full}`);
+    }
 
-    updatePreview();
+    function runSelectedLoop(start) {
+      const t = $('loopType').value;
+      const d = delayVal();
+      const target = val('targetInput');
+      const modeText = val('modeInput');
+
+      if (!start) {
+        const stopMap = {
+          nika: 'nikastop', tgs: 'tgsstop', haki: 'hakistop', cs: 'csstop',
+          nte: 'ntestop', xs: 'xsstop', xd: 'xdstop', kid: 'kidstop',
+          park: 'parkstop', swipe: 'swipestop', godnc: 'godncstop',
+          ultradesc: 'ultradescstop', uniquespm: 'uniquespmstop'
+        };
+        return emitCmd(stopMap[t] || `${t}stop`);
+      }
+
+      if (t === 'tgs') return emitCmd('tgsstart', `${d} ${target}`.trim());
+      if (t === 'haki') return emitCmd('hakistart', `${d}`);
+      if (t === 'cs') return emitCmd('csstart', `${d}`);
+      if (t === 'nte') return emitCmd('nte', `start ${d} ${target}`.trim());
+      if (t === 'xs') return emitCmd('xsstart', `${d} ${target}`.trim());
+      if (t === 'godnc' || t === 'uniquespm') return emitCmd(t, `${modeText || '1 TARGET'} ${d}`.replace(/^(\S+)\s+(.+)$/, (_, m, rest) => `${m} ${d} ${rest}`));
+      if (t === 'ultradesc') return emitCmd('ultradesc', `${d} ${modeText || 'TARGET'}`);
+      return emitCmd(t, `${d} ${target}`.trim());
+    }
+
+    function buildPoolArray() {
+      return $('poolLines').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function downloadPoolJson() {
+      const file = $('poolFile').value;
+      const blob = new Blob([JSON.stringify(buildPoolArray(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = file;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${file}`);
+    }
+
+    function copyPoolJson() {
+      const json = JSON.stringify(buildPoolArray(), null, 2);
+      navigator.clipboard?.writeText(json).catch(() => {});
+      showToast('Pool JSON copied');
+    }
+
+    function copyCommand() {
+      if (!lastCmd) return;
+      navigator.clipboard?.writeText(lastCmd).catch(() => {});
+      showToast('Last command copied');
+    }
   </script>
 </body>
 </html>
